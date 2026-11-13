@@ -17,7 +17,7 @@ def fetch_all(
         params: dict[str, any] = PARAMS
     ):
     """
-    Fetches data in a loop
+    Yields one page of document at a time
     """
     cursor = None
     logger.info("Starting the fetching process for %s", endpoint)
@@ -63,7 +63,7 @@ def query_plenarprotokoll_text(start_date: str = "2026-01-01", end_date: str ="2
 
     logger.info("Testing [GET] on [%s]", url)
     response = requests.get(url=url, params=params)
-    logger.info("Endpooint returned %s", response)
+    logger.info("Endpoint returned %s", response)
     return response
 
 def show_schema():
