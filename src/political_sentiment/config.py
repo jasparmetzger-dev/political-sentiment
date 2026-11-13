@@ -1,7 +1,18 @@
 from pathlib import Path
+import logging
 
 class Settings():
-    API_ENDPOINT = ...
+    BASE_ENDPOINT = "https://search.dip.bundestag.de/api/v1"
+    API_KEY = "R2BZaee.DjdCyihKZMf8AOjtScubP2EVydegzjmBIQ"
     DB_PATH = ...
-    DATA_DEST = ...
     ROOT_DIR = Path(__file__).parent
+    LOGGER_LEVEL = "INFO"
+
+    def configure_logging(self):
+        logging.basicConfig(
+            level=self.LOGGER_LEVEL,
+            # format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+            format="%(levelname)s %(name)s: %(message)s"
+        )
+
+settings = Settings()
