@@ -5,4 +5,8 @@ settings.configure_logging()
 
 
 for doc in fetch_all():
-    _ = doc
+    for d in doc:
+        for key, val in d.items():
+            if key == "text": print(val)
+    break
+
