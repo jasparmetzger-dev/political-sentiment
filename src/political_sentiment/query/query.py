@@ -59,7 +59,7 @@ def _ping_endpoint(url: str = settings.BASE_ENDPOINT + "/plenarprotokoll-text/90
 def show_schema():
     from genson import SchemaBuilder
     b = SchemaBuilder()
-    response = query_plenarprotokoll_text().json()
+    response = _ping_endpoint().json()
     b.add_object(response)
     schema = b.to_json(indent=2)
     return schema

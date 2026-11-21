@@ -8,6 +8,12 @@ class Settings():
     ROOT_DIR = Path(__file__).parent
     LOGGER_LEVEL = "INFO"
 
+
+
+    START_YEAR = 1976
+    PARTIES = ["CDU", "CSU", "SPD", "AfD", "FDP", "GRUENE", "LINKE"]
+
+
     def configure_logging(self):
         logging.basicConfig(
             level=self.LOGGER_LEVEL,

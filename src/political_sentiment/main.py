@@ -9,4 +9,3 @@ for doc in fetch_all():
         for key, val in d.items():
             if key == "text": print(val)
     break
-
