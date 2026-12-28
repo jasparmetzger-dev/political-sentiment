@@ -31,7 +31,7 @@ STATES = (
 
 # --- Session boundaries -------------------------------------------------------------------
 
-_BEGIN = re.compile(r"Beginn ?:? ?\d")
+_BEGIN = re.compile(r"Beginn ?: ?\d{1,2}(?:[.:] ?\d{2})? ?Uhr")
 _END = re.compile(r"\(\s*Schlu(?:ß|ss|B)\b[^()]{0,40}?\d{1,2}[.:]\s?\d{2}\s*Uhr[^()]{0,20}\)")
 # Preliminary protocols have no closing time
 _ANNEX = re.compile(r"^\s*(?:Anlagen zum Stenogra(?:ph|f)ischen Bericht|Anlage 1)\s*$", re.M)

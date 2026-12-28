@@ -96,6 +96,11 @@ def test_break_does_not_end_the_session():
     assert "Rede" in session_text(text)
 
 
+def test_session_start_is_not_confused_with_a_date_in_a_speech():
+    text = f"Inhalt:\nA (SPD)\n{CHAIR}Ab Beginn 9 Uhr, seit Beginn 2015.\n{CHAIR}Rede{END}"
+    assert session_text(text) == f"{CHAIR}Ab Beginn 9 Uhr, seit Beginn 2015.\n{CHAIR}Rede\n"
+
+
 def test_session_text_without_chair_is_empty():
     assert session_text("Nur ein Inhaltsverzeichnis") == ""
 
