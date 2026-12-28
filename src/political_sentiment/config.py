@@ -8,7 +8,8 @@ class Settings():
     DB_PATH = ROOT_DIR.parents[1] / "data" / "political_sentiment.db"
     LOGGER_LEVEL = "INFO"
 
-    START_YEAR = 1976
+    START_YEAR = 1976 # first protocols in the database
+    STUDY_START = 1998 # first weekly polls, start of the analysis
     PARTIES = ["CDU/CSU", "SPD", "AfD", "FDP", "GRUENE", "LINKE"] # the protocols do not separate CDU and CSU
 
 
