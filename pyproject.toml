@@ -8,8 +8,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "duckdb>=2.0.1",
     "genson>=1.4.0",
     "numpy>=2.5.4",
+    "pandas>=3.1.2",
     "requests>=2.34.2",
 ]
 
