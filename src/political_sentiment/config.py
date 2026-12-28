@@ -9,7 +9,7 @@ class Settings():
     LOGGER_LEVEL = "INFO"
 
     START_YEAR = 1976
-    PARTIES = ["CDU", "CSU", "SPD", "AfD", "FDP", "GRUENE", "LINKE"]
+    PARTIES = ["CDU/CSU", "SPD", "AfD", "FDP", "GRUENE", "LINKE"] # the protocols do not separate CDU and CSU
 
 
     def configure_logging(self):
