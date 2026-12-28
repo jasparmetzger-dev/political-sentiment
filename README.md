@@ -41,5 +41,5 @@ The tests use small temporary databases and need neither the real data nor the i
 - [docs/hypothesis.md](docs/hypothesis.md): the research question
 - [docs/data.md](docs/data.md): where the data comes from, how it is parsed, what is missing
 - [docs/sentiment.md](docs/sentiment.md): how tone is measured and what the scores cannot tell
-- [docs/infra.md](docs/infra.md): idea for the infrastructure
+- [docs/infra.md](docs/infra.md): how the parts fit together
 - [docs/meilensteinplan.pdf](docs/meilensteinplan.pdf): milestones
