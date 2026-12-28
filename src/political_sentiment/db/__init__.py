@@ -1,5 +1,5 @@
 from .connection import Database
-from .models import Text, UnfilteredResponse, Metadata
+from .models import Text, UnfilteredResponse, Metadata, Poll
 from .migrations import migrate
 
 __all__ = [
@@ -7,5 +7,6 @@ __all__ = [
     "Text",
     "UnfilteredResponse",
     "Metadata",
+    "Poll",
     "migrate"
 ]

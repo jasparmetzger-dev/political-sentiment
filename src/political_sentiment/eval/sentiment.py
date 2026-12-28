@@ -4,6 +4,7 @@ Scores a balanced sample of speeches with pretrained German BERT models
 import hashlib
 import logging
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,8 @@ from political_sentiment.db.connection import Database
 logger = logging.getLogger(__name__)
 
 SCORES_PATH = settings.DB_PATH.parent / "sentiment_sample.csv.gz"
+PANEL_PATH = settings.DB_PATH.parent / "sentiment_panel.csv.gz"
+PANEL_START = 1998  # first weekly polls
 
 # Name -> (model, pinned revision)
 MODELS = {
@@ -47,13 +50,18 @@ def load_metadata(db: Database | None = None) -> pd.DataFrame:
     return speeches
 
 
-def sample_speeches(speeches: pd.DataFrame, per_cell: int, seed: int = 0) -> pd.DataFrame:
+def sample_speeches(
+    speeches: pd.DataFrame,
+    per_cell: int,
+    seed: int = 0,
+    by: tuple[str, ...] = ("party", "year", "is_party_in_opposition"),
+) -> pd.DataFrame:
     """
-    Up to per_cell speeches of every party, year and role, so that small parties count too
+    Up to per_cell speeches of every cell, so that small parties count too
     """
     long_enough = speeches[speeches["length"] >= MIN_SPEECH_LENGTH]
     shuffled = long_enough.sample(frac=1, random_state=seed)
-    cells = shuffled.groupby(["party", "year", "is_party_in_opposition"], sort=False)
+    cells = shuffled.groupby(list(by), sort=False)
     return shuffled[cells.cumcount() < per_cell].sort_values("excerpt_id")
 
 
@@ -141,6 +149,30 @@ def score_sample(per_cell: int = 25, comparison: int = 200) -> pd.DataFrame:
     return sample
 
 
+def score_panel(per_cell: int = 25, chunk: int = 1000, path: Path = PANEL_PATH) -> None:
+    """
+    Scores speeches of every party and quarter to compare them with polls.
+    Saves after every chunk and skips what is already there.
+    """
+    speeches = load_metadata()
+    speeches = speeches[speeches["year"] >= PANEL_START].copy()
+    speeches["quarter"] = speeches["date"].dt.to_period("Q").astype(str)
+    panel = sample_speeches(speeches, per_cell, by=("party", "quarter")).sample(frac=1, random_state=0)
+
+    done = load_scores(path) if path.exists() else pd.DataFrame()
+    if len(done):
+        panel = panel[~panel["excerpt_id"].isin(done["excerpt_id"])]
+    for start in range(0, len(panel), chunk):
+        part = panel.iloc[start:start + chunk].reset_index(drop=True)
+        texts = load_texts(part["excerpt_id"].tolist())
+        part["excerpt"] = [excerpt(text, key) for key, text in texts.items()]
+        part = part.join(predict(part["excerpt"].tolist(), "news"))
+        part["tone"] = part["positive"] - part["negative"]
+        done = pd.concat([done, part], ignore_index=True)
+        save_scores(done, path)
+        logger.info("Panel: %s of %s new speeches", start + len(part), len(panel))
+
+
 def save_scores(scores: pd.DataFrame, path: Path = SCORES_PATH) -> None:
     scores.to_csv(path, index=False)
 
@@ -151,4 +183,7 @@ def load_scores(path: Path = SCORES_PATH) -> pd.DataFrame:
 
 if __name__ == "__main__":
     settings.configure_logging()
-    save_scores(score_sample())
+    if "panel" in sys.argv[1:]:
+        score_panel()
+    else:
+        save_scores(score_sample())

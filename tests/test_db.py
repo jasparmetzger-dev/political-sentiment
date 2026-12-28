@@ -62,6 +62,7 @@ def test_migrate_rejects_newer_database(db):
     ("unfiltered_response", models.UnfilteredResponse),
     ("metadata", models.Metadata),
     ("text", models.Text),
+    ("poll", models.Poll),
 ])
 def test_models_match_tables(db, table, model):
     with db.transaction() as conn:

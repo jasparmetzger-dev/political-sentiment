@@ -28,3 +28,13 @@ class Metadata:
 class Text:
     excerpt_id: int
     text: str
+
+
+@dataclass
+class Poll:
+    institute: str
+    date: datetime.date
+    party: str
+    share: float
+    respondents: int | None
+    source: str

@@ -37,6 +37,19 @@ MIGRATIONS: list[list[str]] = [
         """,
         "CREATE INDEX idx_metadata_party_date ON metadata (party, date)",
     ],
+    [
+        """
+        CREATE TABLE poll (
+            institute    TEXT NOT NULL,
+            date         TEXT NOT NULL, -- YYYY-MM-DD, day of publication
+            party        TEXT NOT NULL,
+            share        REAL NOT NULL CHECK (share BETWEEN 0 AND 100), -- percent
+            respondents  INTEGER,       -- NULL = not published
+            source       TEXT NOT NULL,
+            PRIMARY KEY (institute, date, party)
+        ) WITHOUT ROWID
+        """,
+    ],
 ]
 
 
