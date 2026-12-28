@@ -50,7 +50,7 @@ SQLite, defined in `db/migrations.py`. Dates are stored as `YYYY-MM-DD`.
   [wahlrecht.de](https://www.wahlrecht.de/umfragen/). The site states no open license, so do not republish these numbers without asking.
 - Forsa publishes every week for the whole time, Emnid until 2023. 98 % of all weeks have at least one poll.
 - For three institutes both sources were compared after 2017: 99.7 % of the numbers are the same.
-- There are no polls before 1998 yet. The Politbarometer of GESIS goes back to 1977, but needs a registration.
+- The paper covers 1998 to 2026, because the polls start in 1998. Speeches are stored since 1976.
 
 ## What counts as a speech
 

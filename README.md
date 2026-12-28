@@ -1,7 +1,7 @@
 # POLITICAL SENTIMENT
 
 Does a party gain in the polls when it speaks more negatively in the Bundestag, especially in opposition?
-This project collects the plenary protocols since 1976, splits them into speeches and measures their tone.
+The paper covers 1998 to 2026. This project collects the plenary protocols since 1976, splits them into speeches and measures their tone.
 
 ## Setup
 
@@ -44,5 +44,6 @@ The tests use small temporary databases and need neither the real data nor the i
 - [docs/hypothesis.md](docs/hypothesis.md): the research question
 - [docs/data.md](docs/data.md): where the data comes from, how it is parsed, what is missing
 - [docs/sentiment.md](docs/sentiment.md): how tone is measured and what the scores cannot tell
+- [docs/labeling.md](docs/labeling.md): rules for the 500 labeled passages and who labeled them
 - [docs/infra.md](docs/infra.md): how the parts fit together
 - [docs/meilensteinplan.pdf](docs/meilensteinplan.pdf): milestones

@@ -7,22 +7,23 @@ What is left from the [milestone plan](docs/meilensteinplan.pdf). State: 28 Dece
 | M1 Research design | 1 | mostly open, nothing is written down on one page |
 | M2 Raw data | 3 | almost done, the check of 50 speeches and the election results are missing |
 | M3 Panel | 5 | almost done, the switch to quarters has to be confirmed |
-| M4 Sentiment validated | 7 | **open, blocks everything after it** |
+| M4 Sentiment validated | 7 | **open**, the model reaches 0.59 instead of 0.70, and no person has checked the labels |
 | M5 Relationship evaluated | 9 | started |
 | M6 Draft of the report | 11 | open, `paper/paper.tex` is empty |
 | M7 Submission | 12 | open |
 
 ## Next steps
 
-1. Label the 300 passages (M4). Without them nobody knows whether the tone scores are right.
-2. Write the research design on one page (M1), including the decisions below.
-3. Check 50 speeches against the protocols (M2).
+1. Label a part of the 500 passages yourself and compare with Claude's labels (M4).
+2. Get a better sentiment method, the current one misses the 0.70 (M4).
+3. Write the research design on one page (M1), including the decisions below.
+4. Check 50 speeches against the protocols (M2).
 
 ## Decisions
 
-- [ ] **Time**: the plan says October 2017 to March 2025, `hypothesis.md` says 1976 to 2026. There are speeches since 1976, but polls only since 1998.
+- [x] **Time**: 1998 to 2026.
 - [ ] **Quarters instead of months**: by the rule in the plan, yes. Polls change by 0.66 points per month, the institutes differ by 0.87.
-- [ ] **What is measured**: the hypothesis is about negative language *towards others*, the model only rates how negative a text is.
+- [x] **What is measured**: negative language in the Bundestag, no matter who it is aimed at.
 - [ ] **BSW and members without a group**: currently left out.
 - [ ] **Ministers**: currently counted for their party.
 
@@ -31,7 +32,7 @@ What is left from the [milestone plan](docs/meilensteinplan.pdf). State: 28 Dece
 - [x] Special cases are handled in the parser and described in `docs/data.md`
 - [ ] Hypotheses as testable statements, `hypothesis.md` has a first version
 - [ ] Unit of analysis and target: party and quarter, mean poll and its change
-- [ ] Fix the time span
+- [x] Fix the time span: 1998 to 2026
 - [ ] Read Proksch et al. 2019 and Rauh 2018
 - [ ] Everything on one page
 
@@ -56,9 +57,11 @@ What is left from the [milestone plan](docs/meilensteinplan.pdf). State: 28 Dece
 ## M4 Sentiment validated
 
 - [x] Tried `german-sentiment-bert`: calls 86 % of the excerpts neutral, not usable
-- [x] Chose `german-news-sentiment-bert` instead, not validated
-- [ ] **Label 300 passages by hand** as positive, neutral or negative, without seeing the scores
-- [ ] Calculate macro F1, at least 0.70 is needed (acceptance criterion)
+- [x] Chose `german-news-sentiment-bert` instead
+- [x] 500 passages labeled by Claude, without seeing the scores (`docs/labeling.md`)
+- [ ] **Label a part by hand**: the plan asks for labels by a person
+- [x] Calculate macro F1: 0.59 against Claude's labels
+- [ ] Reach at least 0.70 (acceptance criterion)
 - [ ] Test Rauh's sentiment dictionary on the same passages
 - [ ] Optional: zero-shot classification with a language model
 - [ ] If nothing reaches 0.70: train a model on own labels or change the criterion
@@ -67,7 +70,7 @@ What is left from the [milestone plan](docs/meilensteinplan.pdf). State: 28 Dece
 ## M5 Relationship evaluated
 
 - [x] Tone in government and opposition: more negative in opposition (`02_sentiment.ipynb`), provisional until M4 is done
-- [ ] Finish scoring by quarter and run `03_polls.ipynb` (in progress)
+- [x] Scored by quarter, first result in `03_polls.ipynb`: no sign of an effect in opposition, but the tone is noisy
 - [ ] Baseline: explain the poll with the last poll and the role
 - [ ] Panel model: change of the poll on tone, with fixed effects per party. A first version is in `03_polls.ipynb`
 - [ ] Direction: does tone come before the polls or after? A first version is in `03_polls.ipynb`
