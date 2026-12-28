@@ -6,6 +6,10 @@ dist/
 wheels/
 *.egg-info
 
+# Caches
+.pytest_cache/
+.ruff_cache/
+
 # Virtual environments
 .venv
 .env
@@ -14,4 +18,4 @@ wheels/
 build/*
 
 # Local database
-data/
+data/political_sentiment.db

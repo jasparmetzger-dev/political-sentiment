@@ -149,7 +149,7 @@ def score_sample(per_cell: int = 25, comparison: int = 200) -> pd.DataFrame:
     return sample
 
 
-def score_panel(per_cell: int = 25, chunk: int = 1000, path: Path = PANEL_PATH) -> None:
+def score_panel(per_cell: int = 25, chunk: int = 500, path: Path = PANEL_PATH) -> None:
     """
     Scores speeches of every party and quarter to compare them with polls.
     Saves after every chunk and skips what is already there.

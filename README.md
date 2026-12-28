@@ -19,14 +19,17 @@ Run the steps in this order. All of them can be repeated safely.
 |---|---|---|
 | 1. Download | `uv run python -m political_sentiment.ingestion.ingest_raw` | raw protocols in the database |
 | 2. Parse | `uv run python -m political_sentiment.ingestion.ingest_speeches` | one row per speech, about 3 minutes |
-| 3. Score | `uv run python -m political_sentiment.eval.sentiment` | `data/sentiment_sample.csv.gz`, about 20 minutes without GPU |
+| 3. Polls | `uv run python -m political_sentiment.ingestion.ingest_polls` | federal polls since 1998, about 2 minutes |
+| 4. Score | `uv run python -m political_sentiment.eval.sentiment` | `data/sentiment_sample.csv.gz`, about 20 minutes without GPU |
+| 5. Score by quarter | `uv run python -m political_sentiment.eval.sentiment panel` | `data/sentiment_panel.csv.gz`, over an hour without GPU, continues where it stopped |
 
-Everything is stored in `data/`, which is not part of the repository. The database needs about 3 GB.
+Everything is stored in `data/`. The database needs about 3 GB and is not part of the repository.
 
 ## Notebooks
 
 - `notebooks/01_exploration.ipynb`: number and length of speeches, who governed when, coverage per month (needs step 2)
-- `notebooks/02_sentiment.ipynb`: tone per party, over time, in government and opposition (needs step 3)
+- `notebooks/02_sentiment.ipynb`: tone per party, over time, in government and opposition (needs step 4)
+- `notebooks/03_polls.ipynb`: polls, and tone against the change in the polls (needs steps 3 and 5)
 
 ## Tests
 

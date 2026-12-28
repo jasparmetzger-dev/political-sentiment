@@ -10,15 +10,17 @@
    probability of positive, neutral and negative. The version is pinned in `eval/sentiment.py`.
 4. **Tone** = positive − negative, from −1 to 1.
 
+For the comparison with polls a second sample is scored the same way: up to 25 speeches per party and quarter since 1998.
+
 ## Choice of the model
 
-Three models were compared on 60 excerpts:
+Three models were compared, first on 60 excerpts and then on 200 (see `02_sentiment.ipynb`):
 
-| Model | Mean probability | Usable |
+| Model | Most likely class, 200 excerpts | Usable |
 |---|---|---|
-| german-news-sentiment-bert | 33 % negative, 47 % neutral, 20 % positive | yes |
-| german-sentiment-bert (in the milestone plan) | 91 % neutral | no, hardly separates speeches |
-| GermEval18 offense | 2 % offensive | no, hardly flags anything |
+| german-news-sentiment-bert | 42 % negative, 42 % neutral, 16 % positive | yes |
+| german-sentiment-bert (in the milestone plan) | 86 % neutral | no, hardly separates speeches |
+| GermEval18 offense | 0 % offensive | no, hardly flags anything |
 
 This only shows that the first model separates speeches, not that it is right.
 
@@ -33,4 +35,9 @@ This only shows that the first model separates speeches, not that it is right.
 
 ## Results
 
-Follow once all speeches are scored.
+- Parties speak more negatively in opposition. Compared with themselves and with the other parties in the same year, the
+  difference is −0.14 on the scale from −1 to 1 (95 % interval −0.17 to −0.12). It is about the same with only long speeches,
+  only the four parties that were in both roles, and only since 2018.
+- AfD (−0.33) and Linke (−0.26) are the most negative on average, but they were never in government.
+
+The comparison with polls is in `03_polls.ipynb`.

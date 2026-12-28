@@ -32,6 +32,26 @@ SQLite, defined in `db/migrations.py`. Dates are stored as `YYYY-MM-DD`.
 
 **text**: `excerpt_id` and the text of the speech
 
+**poll**: one row per institute, day and party
+
+| Column | Meaning |
+|---|---|
+| `institute` | name as in DAWUM |
+| `date` | day of publication |
+| `party` | as in `metadata` |
+| `share` | percent |
+| `respondents` | number of people asked, if published |
+| `source` | `wahlrecht.de` or `dawum.de` |
+
+## Polls
+
+- From 18 January 2017: all federal polls from [DAWUM](https://dawum.de), license ODC-ODbL, the source has to be named.
+- 1998 to 2016: Forsa, Emnid, Infratest dimap, Forschungsgruppe Wahlen and Allensbach from
+  [wahlrecht.de](https://www.wahlrecht.de/umfragen/). The site states no open license, so do not republish these numbers without asking.
+- Forsa publishes every week for the whole time, Emnid until 2023. 98 % of all weeks have at least one poll.
+- For three institutes both sources were compared after 2017: 99.7 % of the numbers are the same.
+- There are no polls before 1998 yet. The Politbarometer of GESIS goes back to 1977, but needs a registration.
+
 ## What counts as a speech
 
 One uninterrupted turn of a speaker. When the chair or a question interrupts, the speaker's next words are a new row.
