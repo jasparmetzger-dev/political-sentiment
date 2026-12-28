@@ -1,12 +1,14 @@
 """
 Passages with labels to test the sentiment models. The rules are in docs/labeling.md.
+
+python -m political_sentiment.eval.labels    compare the models with the labels
 """
 from pathlib import Path
 
 import pandas as pd
 
 from political_sentiment.config import settings
-from political_sentiment.eval.sentiment import excerpt, load_metadata, load_texts, sample_speeches
+from political_sentiment.eval.sentiment import excerpt, load_metadata, load_texts, predict, sample_speeches
 
 LABELS_PATH = settings.ROOT_DIR.parents[1] / "labels" / "passages.csv"
 CLASSES = ["negative", "neutral", "positive"]
@@ -40,3 +42,15 @@ def macro_f1(truth: pd.Series, predicted: pd.Series, classes: list[str] = CLASSE
         total = (truth == name).sum() + (predicted == name).sum()
         scores[name] = 2 * hits / total if total else 0.0
     return pd.Series(scores | {"macro": sum(scores.values()) / len(classes)})
+
+
+def compare_models(labels: pd.DataFrame, names: tuple[str, ...] = ("news", "general")) -> pd.DataFrame:
+    """
+    F1 of every model, the most likely class counts as its answer
+    """
+    scores = {name: macro_f1(labels["label"], predict(labels["text"].tolist(), name)[CLASSES].idxmax(axis=1)) for name in names}
+    return pd.DataFrame(scores).T
+
+
+if __name__ == "__main__":
+    print(compare_models(load_labels()).round(2).to_string())
