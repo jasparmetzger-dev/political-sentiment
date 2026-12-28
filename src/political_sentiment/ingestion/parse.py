@@ -79,7 +79,7 @@ _NOT_AN_OFFICE = re.compile(
 _NOT_A_NAME = re.compile(
     r"^(?:Herrn?|Frage|Fragen|Abg|Abgeordnete[rn]?|Kollegen?|Kollegin|Antrag|Zuruf|Beifall|Anlage|Antwort|Zusatzfrage)\b"
 )
-_OTHER_AFFILIATION = re.compile(rf"(?:frak.{{0,4}}los|BSW|{STATES})", re.I)
+_OTHER_AFFILIATION = re.compile(rf"(?:frak.{{0,6}}los|BSW|{STATES})", re.I)
 
 # --- Text that nobody said at the lectern -------------------------------------------------
 
@@ -237,11 +237,15 @@ def _headers(text: str) -> list[Header]:
         found.append((m.start(), m.end(), normalize_name(m["name"]), None, office))
     headers = _without_overlaps(found)
 
-    loose = [
-        (m.start(), m.end(), normalize_name(f"{m['name']} {m['place']}"), normalize_party(m["party"]), None)
-        for m in _LOOSE_MEMBER.finditer(text)
-        if not _NOT_A_NAME.match(m["name"]) and len(m["name"].split()) <= 8
-    ]
+    loose = []
+    for m in _LOOSE_MEMBER.finditer(text):
+        glued = _GLUED_SENTENCE.match(m["name"])
+        start = m.start("name") + (glued.end() if glued else 0)
+        raw_name = text[start:m.end("name")]
+        if _NOT_A_NAME.match(raw_name) or len(raw_name.split()) > 8:
+            continue
+        name = normalize_name(f"{raw_name} {m['place']}")
+        loose.append((start, m.end(), name, normalize_party(m["party"]), None))
     headers = _without_overlaps(headers, loose)
 
     # Whoever this is, it is not the previous speaker anymore
