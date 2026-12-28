@@ -1,6 +1,6 @@
 import logging
 import datetime
-from dataclasses import field, dataclass
+from dataclasses import dataclass
 
 from political_sentiment.config import settings
 
@@ -24,7 +24,7 @@ class Speech:
     content: str
     metadata: Metadata
     date: datetime.date
-    offensiveness_score: int = field(default=-1)
+    offensiveness_score: int | None = None # None = not scored yet
 
 def validate_speech(s: Speech) -> bool:
     if not validate_speaker(s.speaker):
@@ -33,15 +33,15 @@ def validate_speech(s: Speech) -> bool:
         return False
 
     if s.id <= 0:
-        logger.waring("Invalid speech: %s has invalid id %s", s, s.id)
+        logger.warning("Invalid speech: %s has invalid id %s", s, s.id)
         return False
 
     if s.content.strip() == "":
-        logger.warning("Invalid speech: %s has empty content")
+        logger.warning("Invalid speech: %s has empty content", s)
         return False
-    if s.date.year <= settings.START_YEAR:
+    if s.date.year < settings.START_YEAR:
         logger.warning("Invalid speech: %s has date %s, while START_YEAR is %s",
-                       s.date, settings.START_YEAR)
+                       s, s.date, settings.START_YEAR)
         return False
     return True
 

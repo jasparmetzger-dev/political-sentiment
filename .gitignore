@@ -12,3 +12,6 @@ wheels/
 
 # LaTeX
 build/*
+
+# Local database
+data/

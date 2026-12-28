@@ -1,7 +1,7 @@
 import logging
 import datetime
 
-from political_sentiment.parser.models import *
+from political_sentiment.ingestion.models import *
 
 logger = logging.getLogger(__name__)
 
